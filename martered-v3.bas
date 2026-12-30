@@ -158,15 +158,22 @@ DIM dy AS BYTE = 0
 END FUNCTION
 
 SUB mensaje(t AS STRING)
-    PRINT AT 22, OX-1; PAPER 2; INK 0; FLASH 0; "                    "
-    PRINT AT 22, OX-1; PAPER 2; INK 0; t
+    PRINT AT 22, OX-1; PAPER 0; INK 7; FLASH 0; "                    "
+    PRINT AT 22, OX-1; PAPER 0; INK 7; t
 END SUB
 
 SUB hud()
     sol = frame / 1500
-    PRINT AT 20, OX-1; PAPER 2; INK 0; FLASH 0;
-    PRINT "P:"; piedra; " M:"; metal; " R:"; racion;
-    PRINT " NAVE:"; nave; " SOL:"; sol
+    PRINT AT 20, OX-1; PAPER 0; INK 7; FLASH 0; "                    "
+    PRINT AT 20, OX-1; PAPER 0; INK 7; "P:";
+    IF piedra < 10 THEN PRINT PAPER 0; INK 2; piedra; ELSE PRINT PAPER 0; INK 7; piedra;
+    PRINT PAPER 0; INK 7; " M:";
+    IF metal < 5 THEN PRINT PAPER 0; INK 2; metal; ELSE PRINT PAPER 0; INK 7; metal;
+    PRINT PAPER 0; INK 7; " R:";
+    IF racion < 15 THEN PRINT PAPER 0; INK 2; racion; ELSE PRINT PAPER 0; INK 7; racion;
+    PRINT PAPER 0; INK 7; " NAVE:";
+    IF nave < 60 THEN PRINT PAPER 0; INK 2; nave; ELSE PRINT PAPER 0; INK 7; nave;
+    PRINT PAPER 0; INK 7; " SOL:"; sol
 END SUB
 
 SUB colono(i AS UBYTE)
@@ -315,7 +322,7 @@ SUB ponCursor()
     kox = kx: koy = ky
 END SUB
 
-BORDER 2: PAPER 2: INK 0: CLS
+BORDER 0: PAPER 0: INK 7: CLS
 FOR i = 0 TO 19
     FOR j = 0 TO 12
         mapa(i, j) = 0
@@ -345,8 +352,8 @@ FOR j = 0 TO 12
     FOR i = 0 TO 19: pintaSuelo(i, j): NEXT i
 NEXT j
 PRINT AT OY+6, OX+1; PAPER 0; INK 2; CHR$(CH_OJO)
-PRINT AT 1, 10; PAPER 2; INK 0; "MARTERED ZX"
-PRINT AT 2, 4;  PAPER 2; INK 0; "QAOP CURSOR  ESPACIO MARCA  M SALIR"
+PRINT AT 1, 10; PAPER 0; INK 7; "MARTERED ZX"
+PRINT AT 2, 4;  PAPER 0; INK 7; "QAOP CURSOR  ESPACIO MARCA  M SALIR"
 FOR i = 1 TO 3
     cx(i) = i: cy(i) = 8: cst(i) = 0
     co2(i) = 250: csl(i) = 40: chg(i) = 40: cvi(i) = 30
