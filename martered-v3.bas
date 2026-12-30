@@ -149,10 +149,12 @@ END SUB
 SUB quitaMarca(kk AS UBYTE)
 DIM d AS UBYTE = kk - 1
 DIM u AS UBYTE
+    IF nm > 1 THEN
     FOR u = d TO nm - 2
         mx(u) = mx(u+1): my(u) = my(u+1)
         mhp(u) = mhp(u+1): mdu(u) = mdu(u+1)
     NEXT u
+    END IF
     nm = nm - 1
     FOR u = 1 TO 3
         IF cst(u) = 2 THEN cst(u) = 0
