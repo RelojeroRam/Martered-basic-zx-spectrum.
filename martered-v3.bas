@@ -421,10 +421,10 @@ DO
     tecla = INKEY$
     IF tecla = "m" OR tecla = "M" THEN terminar = 1
     IF frame MOD 4 = 0 THEN
-    IF tecla = "q" AND ky > 0  THEN ky = ky - 1: ponCursor()
-    IF tecla = "a" AND ky < 12 THEN ky = ky + 1: ponCursor()
-    IF tecla = "o" AND kx > 0  THEN kx = kx - 1: ponCursor()
-    IF tecla = "p" AND kx < 19 THEN kx = kx + 1: ponCursor()
+    IF tecla = "q" AND ky > 0  THEN ky = ky - 1: ponCursor(): BEEP 0.02, 12
+    IF tecla = "a" AND ky < 12 THEN ky = ky + 1: ponCursor(): BEEP 0.02, 12
+    IF tecla = "o" AND kx > 0  THEN kx = kx - 1: ponCursor(): BEEP 0.02, 12
+    IF tecla = "p" AND kx < 19 THEN kx = kx + 1: ponCursor(): BEEP 0.02, 12
     END IF
     IF tecla = " " THEN
 DIM v AS UBYTE = mapa(kx, ky)
@@ -473,7 +473,7 @@ DIM mk AS UBYTE = marcada(kx, ky)
         FOR i = 0 TO 3
             IF eon(i) = 0 THEN
                 eon(i) = 1: ex(i) = 19: ey(i) = 4 + INT(RND * 5)
-                nen = nen + 1: mensaje("ALGO SALE DE LA OQUEDAD")
+                nen = nen + 1: mensaje("ALGO SALE DE LA OQUEDAD"): BEEP 0.03, 0: BEEP 0.03, -5: BEEP 0.03, 0
                 EXIT FOR
             END IF
         NEXT i
