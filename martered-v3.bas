@@ -24,10 +24,10 @@ POKE udg+52,255:POKE udg+53,255:POKE udg+54,153:POKE udg+55,255
 POKE udg+56,60:POKE udg+57,126:POKE udg+58,219:POKE udg+59,219
 POKE udg+60,126:POKE udg+61,60:POKE udg+62,0:POKE udg+63,0
 ' 152 I / 153 J Kuatros, pokes de Jose, tinta negra fondo rojo
-POKE udg+64,109: POKE udg+65,109: POKE udg+66,77: POKE udg+67,109
-POKE udg+68,109:POKE udg+69,109:POKE udg+70,149:POKE udg+71,149
-POKE udg+72,8: POKE udg+73,109: POKE udg+74,77: POKE udg+75,109
-POKE udg+76,109:POKE udg+77,219:POKE udg+78,219:POKE udg+79,73
+POKE udg+64,146: POKE udg+65,146: POKE udg+66,178: POKE udg+67,146
+POKE udg+68,146:POKE udg+69,146:POKE udg+70,106:POKE udg+71,106
+POKE udg+72,247: POKE udg+73,146: POKE udg+74,178: POKE udg+75,146
+POKE udg+76,146:POKE udg+77,36:POKE udg+78,36:POKE udg+79,182
 ' 154 K abono: el cuadrado negro de Malevich
 POKE udg+80,255:POKE udg+81,255:POKE udg+82,255:POKE udg+83,255
 POKE udg+84,255:POKE udg+85,255:POKE udg+86,255:POKE udg+87,255
