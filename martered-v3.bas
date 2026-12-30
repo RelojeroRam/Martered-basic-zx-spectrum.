@@ -213,15 +213,7 @@ END SUB
 
 SUB mensaje(t AS STRING)
     PRINT AT 21, 0; PAPER 0; INK 0; "                                "
-    PRINT AT 22, 0; PAPER 0; INK 0; "                                "
-    DIM bx AS UBYTE
-    DIM by AS UBYTE
-    FOR by = 0 TO 6
-        FOR bx = 0 TO 200
-            PLOT INK 0; 40 + bx, 175 - 168 - by + 1
-        NEXT bx
-    NEXT by
-    textoPeq(40, 168, t, 7)
+    textoPeq(40, 168, t + "            ", 7)
 END SUB
 
 SUB hud()
