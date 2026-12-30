@@ -203,18 +203,29 @@ SUB textoPeq(px AS UBYTE, py AS UBYTE, t AS STRING, tinta AS UBYTE)
         IF c = 58 THEN c = 36
         IF c = 32 THEN c = 37
         FOR r = 0 TO 4
+            FOR b = 0 TO 2
+                PLOT INK 0; px + n * 4 + b, 191 - py - r
+            NEXT b
+        NEXT r
+        FOR r = 0 TO 4
             bits = PEEK(fnt + c * 5 + r)
             FOR b = 0 TO 2
-                IF bits BAND (4 >> b) THEN PLOT INK tinta; px + n * 4 + b, 175 - py - r
+                IF bits BAND (4 >> b) THEN PLOT INK tinta; px + n * 4 + b, 191 - py - r
             NEXT b
         NEXT r
     NEXT n
 END SUB
 
+FUNCTION rellena(t AS STRING, n AS UBYTE) AS STRING
+    DIM s AS STRING = t
+    WHILE LEN(s) < n
+        s = s + " "
+    WEND
+    RETURN s
+END FUNCTION
+
 SUB mensaje(t AS STRING)
-    PRINT AT 21, 0; PAPER 0; INK 7; "                                "
-    PRINT AT 20, 0; PAPER 0; INK 7; "                                "
-    textoPeq(40, 160, t + "            ", 7)
+    textoPeq(40, 170, rellena(t, 28), 7)
 END SUB
 
 SUB hud()
@@ -229,23 +240,23 @@ SUB hud()
     END IF
     IF piedra <> hp THEN
         hp = piedra
-        IF piedra < 10 THEN textoPeq(48, 152, STR(piedra) + "  ", 2) ELSE textoPeq(48, 152, STR(piedra) + "  ", 7)
+        IF piedra < 10 THEN textoPeq(48, 154, rellena(STR(piedra), 4), 2) ELSE textoPeq(48, 154, rellena(STR(piedra), 4), 7)
     END IF
     IF metal <> hm THEN
         hm = metal
-        IF metal < 5 THEN textoPeq(72, 152, STR(metal) + "  ", 2) ELSE textoPeq(72, 152, STR(metal) + "  ", 7)
+        IF metal < 5 THEN textoPeq(72, 154, rellena(STR(metal), 4), 2) ELSE textoPeq(72, 154, rellena(STR(metal), 4), 7)
     END IF
     IF racion <> hr THEN
         hr = racion
-        IF racion < 15 THEN textoPeq(96, 152, STR(racion) + " ", 2) ELSE textoPeq(96, 152, STR(racion) + " ", 7)
+        IF racion < 15 THEN textoPeq(96, 154, rellena(STR(racion), 4), 2) ELSE textoPeq(96, 154, rellena(STR(racion), 4), 7)
     END IF
     IF nave <> hn THEN
         hn = nave
-        IF nave < 60 THEN textoPeq(120, 152, STR(nave) + " ", 2) ELSE textoPeq(120, 152, STR(nave) + " ", 7)
+        IF nave < 60 THEN textoPeq(120, 154, rellena(STR(nave), 4), 2) ELSE textoPeq(120, 154, rellena(STR(nave), 4), 7)
     END IF
     IF sol <> hs THEN
         hs = sol
-        textoPeq(152, 152, STR(sol) + "  ", 7)
+        textoPeq(152, 154, rellena(STR(sol), 4), 7)
     END IF
 END SUB
 
@@ -420,8 +431,8 @@ FOR j = 0 TO 12
     FOR i = 0 TO 19: pintaSuelo(i, j): NEXT i
 NEXT j
 PRINT AT OY+6, OX+1; PAPER 0; INK 2; CHR$(CH_OJO)
-textoPeq(90, 8, "MARTERED ZX", 7)
-textoPeq(40, 16, "QAOP CURSOR ESPACIO MARCA M SALIR", 7)
+textoPeq(90, 24, "MARTERED ZX", 7)
+textoPeq(40, 32, "QAOP CURSOR ESPACIO MARCA M SALIR", 7)
 FOR i = 1 TO 3
     cx(i) = i: cy(i) = 8: cst(i) = 0
     co2(i) = 250: csl(i) = 40: chg(i) = 40: cvi(i) = 30
