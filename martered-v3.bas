@@ -284,7 +284,20 @@ DIM kk AS UBYTE
             END IF
         NEXT kk
         END IF
-        IF bm >= 0 THEN mdu(bm) = i: cst(i) = 1
+        IF bm >= 0 THEN
+            mdu(bm) = i: cst(i) = 1
+        ELSEIF INT(RND * 4) = 0 THEN
+            DIM dir2 AS UBYTE = INT(RND * 5)
+            DIM nx2 AS BYTE = cx(i)
+            DIM ny2 AS BYTE = cy(i)
+            IF dir2 = 0 THEN ny2 = ny2 - 1
+            IF dir2 = 1 THEN ny2 = ny2 + 1
+            IF dir2 = 2 THEN nx2 = nx2 - 1
+            IF dir2 = 3 THEN nx2 = nx2 + 1
+            IF dir2 < 4 AND nx2 >= 0 AND nx2 <= 19 AND ny2 >= 0 AND ny2 <= 12 THEN
+                IF mapa(nx2, ny2) = 0 THEN cx(i) = nx2: cy(i) = ny2
+            END IF
+        END IF
     END IF
     IF cst(i) = 1 THEN
         kk = 0
