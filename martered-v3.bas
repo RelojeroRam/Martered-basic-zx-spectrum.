@@ -129,6 +129,7 @@ FUNCTION libre(x AS BYTE, y AS BYTE) AS UBYTE
 END FUNCTION
 
 SUB pintaSuelo(x AS BYTE, y AS BYTE)
+    IF x < 0 OR x > 19 OR y < 0 OR y > 12 THEN RETURN
 DIM v AS UBYTE = mapa(x, y)
     DIM ch AS UBYTE = 32
     IF v = 3 THEN
