@@ -92,6 +92,7 @@ DIM ey(3) AS BYTE
 DIM eon(3) AS UBYTE
 DIM eox(3) AS BYTE
 DIM eoy(3) AS BYTE
+DIM ean(3) AS UBYTE
 DIM nen AS UBYTE = 0
 DIM piedra AS UBYTE = 0
 DIM metal AS UBYTE = 0
@@ -475,8 +476,10 @@ DIM mk AS UBYTE = marcada(kx, ky)
             IF eon(i) = 1 THEN
                 eox(i) = ex(i): eoy(i) = ey(i)
                 bicho(i)
-                IF ex(i) <> eox(i) OR ey(i) <> eoy(i) THEN pintaSuelo(eox(i), eoy(i))
-                PRINT AT OY+ey(i), OX+ex(i); PAPER 2; INK 0; FLASH 0; CHR$(CH_B0 + ((frame / 10) MOD 2))
+                IF ex(i) <> eox(i) OR ey(i) <> eoy(i) THEN pintaSuelo(eox(i), eoy(i)): ean(i) = 25
+                DIM ef AS UBYTE = 0
+                IF ean(i) > 0 THEN ean(i) = ean(i) - 10: ef = (frame / 10) MOD 2
+                PRINT AT OY+ey(i), OX+ex(i); PAPER 2; INK 0; FLASH 0; CHR$(CH_B0 + ef)
             END IF
         NEXT i
     END IF
