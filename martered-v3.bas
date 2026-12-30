@@ -35,6 +35,19 @@ POKE udg+84,255:POKE udg+85,255:POKE udg+86,255:POKE udg+87,255
 POKE udg+88,0: POKE udg+89,0: POKE udg+90,102:POKE udg+91,0
 POKE udg+92,0: POKE udg+93,60:POKE udg+94,0:POKE udg+95,0
 
+
+' 156 sol / 157 piedra / 158 metal / 159 racion / 160 nave, iconos HUD
+POKE udg+96,146:POKE udg+97,84:POKE udg+98,56:POKE udg+99,254
+POKE udg+100,56:POKE udg+101,84:POKE udg+102,146:POKE udg+103,0
+POKE udg+104,0:POKE udg+105,60:POKE udg+106,126:POKE udg+107,255
+POKE udg+108,255:POKE udg+109,126:POKE udg+110,60:POKE udg+111,0
+POKE udg+112,24:POKE udg+113,60:POKE udg+114,126:POKE udg+115,255
+POKE udg+116,255:POKE udg+117,126:POKE udg+118,60:POKE udg+119,24
+POKE udg+120,60:POKE udg+121,126:POKE udg+122,126:POKE udg+123,60
+POKE udg+124,60:POKE udg+125,60:POKE udg+126,60:POKE udg+127,0
+POKE udg+128,255:POKE udg+129,129:POKE udg+130,189:POKE udg+131,189
+POKE udg+132,129:POKE udg+133,255:POKE udg+134,0:POKE udg+135,0
+
 ' ---- encuadre: el campo 20x13 vive centrado, marco negro alrededor
 CONST OX = 6
 CONST OY = 5          ' esquina del area de juego
@@ -121,7 +134,11 @@ DIM v AS UBYTE = mapa(x, y)
     IF v = 3 THEN
         PRINT AT OY+y, OX+x; PAPER 0; INK 2; FLASH 0; CHR$(CH_CUE)
     ELSEIF v = 4 THEN
-        PRINT AT OY+y, OX+x; PAPER 0; INK 2; FLASH 0; " "
+        IF x = 1 AND y = 6 THEN
+            PRINT AT OY+y, OX+x; PAPER 0; INK 2; FLASH 0; CHR$(CH_OJO)
+        ELSE
+            PRINT AT OY+y, OX+x; PAPER 0; INK 2; FLASH 0; " "
+        END IF
     ELSE
         IF v = 1 THEN ch = CH_ROC: IF marcada(x,y) > 0 THEN ch = CH_ROCM
         IF v = 2 THEN ch = CH_VET: IF marcada(x,y) > 0 THEN ch = CH_VETM
@@ -192,16 +209,16 @@ END SUB
 SUB hud()
     sol = frame / 1500
     PRINT AT 19, 0; PAPER 0; INK 0; "                                "
-    textoPeq(40, 152, "P:", 7)
+    PRINT AT 19, 5; PAPER 0; INK 7; CHR$(157)
     IF piedra < 10 THEN textoPeq(48, 152, STR(piedra), 2) ELSE textoPeq(48, 152, STR(piedra), 7)
-    textoPeq(64, 152, "M:", 7)
+    PRINT AT 19, 8; PAPER 0; INK 7; CHR$(158)
     IF metal < 5 THEN textoPeq(72, 152, STR(metal), 2) ELSE textoPeq(72, 152, STR(metal), 7)
-    textoPeq(88, 152, "R:", 7)
+    PRINT AT 19, 11; PAPER 0; INK 7; CHR$(159)
     IF racion < 15 THEN textoPeq(96, 152, STR(racion), 2) ELSE textoPeq(96, 152, STR(racion), 7)
-    textoPeq(112, 152, "NAVE:", 7)
-    IF nave < 60 THEN textoPeq(132, 152, STR(nave), 2) ELSE textoPeq(132, 152, STR(nave), 7)
-    textoPeq(148, 152, "SOL:", 7)
-    textoPeq(164, 152, STR(sol), 7)
+    PRINT AT 19, 14; PAPER 0; INK 7; CHR$(160)
+    IF nave < 60 THEN textoPeq(120, 152, STR(nave), 2) ELSE textoPeq(120, 152, STR(nave), 7)
+    PRINT AT 19, 18; PAPER 0; INK 7; CHR$(156)
+    textoPeq(152, 152, STR(sol), 7)
 END SUB
 
 SUB colono(i AS UBYTE)
