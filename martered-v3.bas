@@ -372,6 +372,10 @@ SUB bicho(i AS UBYTE)
     IF dir = 4 THEN RETURN
     IF nx < 0 OR nx > 19 OR ny < 0 OR ny > 12 THEN RETURN
     IF mapa(nx, ny) <> 0 THEN RETURN
+    DIM u AS UBYTE
+    FOR u = 0 TO 3
+        IF u <> i AND eon(u) = 1 AND ex(u) = nx AND ey(u) = ny THEN RETURN
+    NEXT u
     ex(i) = nx: ey(i) = ny
 END SUB
 
