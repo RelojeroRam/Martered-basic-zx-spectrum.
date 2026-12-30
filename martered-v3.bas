@@ -322,6 +322,34 @@ SUB ponCursor()
     kox = kx: koy = ky
 END SUB
 
+
+' fuente pequena 4x6, letras y numeros en 60000
+DIM fnt AS UINTEGER = 60000
+' A-Z 0-9 : espacio, 6 bytes por caracter, 4 bits utiles
+DIM fd(227) AS UBYTE => {6,9,15,9,9,0, 14,9,14,9,14,0, 7,8,8,8,7,0, 14,9,9,9,14,0, 15,8,14,8,15,0, 15,8,14,8,8,0, 7,8,11,9,7,0, 9,9,15,9,9,0, 7,2,2,2,7,0, 7,1,1,9,6,0, 9,10,12,10,9,0, 8,8,8,8,15,0, 9,15,15,9,9,0, 9,13,11,9,9,0, 6,9,9,9,6,0, 14,9,14,8,8,0, 6,9,9,10,5,0, 14,9,14,10,9,0, 7,8,6,1,14,0, 15,2,2,2,2,0, 9,9,9,9,6,0, 9,9,9,9,6,0, 9,9,15,15,9,0, 9,6,6,6,9,0, 9,9,6,2,2,0, 15,1,6,8,15,0, 6,9,11,13,6,0, 2,6,2,2,7,0, 6,9,2,4,15,0, 14,1,6,1,14,0, 9,9,15,1,1,0, 15,8,14,1,14,0, 7,8,14,9,6,0, 15,1,2,4,4,0, 6,9,6,9,6,0, 6,9,7,1,14,0, 0,2,0,2,0,0, 0,0,0,0,0,0}
+FOR i = 0 TO 227: POKE fnt + i, fd(i): NEXT i
+
+SUB textoPeq(px AS UBYTE, py AS UBYTE, t AS STRING, tinta AS UBYTE)
+    DIM n AS UBYTE
+    DIM c AS UBYTE
+    DIM r AS UBYTE
+    DIM b AS UBYTE
+    DIM bits AS UBYTE
+    FOR n = 1 TO LEN(t)
+        c = CODE(t(n))
+        IF c >= 65 AND c <= 90 THEN c = c - 65
+        IF c >= 48 AND c <= 57 THEN c = c - 48 + 26
+        IF c = 58 THEN c = 36
+        IF c = 32 THEN c = 37
+        FOR r = 0 TO 5
+            bits = PEEK(fnt + c * 6 + r)
+            FOR b = 0 TO 3
+                IF bits BAND (8 >> b) THEN PLOT INK tinta; px + (n - 1) * 5 + b, 175 - py - r
+            NEXT b
+        NEXT r
+    NEXT n
+END SUB
+
 BORDER 0: PAPER 0: INK 7: CLS
 FOR i = 0 TO 19
     FOR j = 0 TO 12
@@ -352,8 +380,8 @@ FOR j = 0 TO 12
     FOR i = 0 TO 19: pintaSuelo(i, j): NEXT i
 NEXT j
 PRINT AT OY+6, OX+1; PAPER 0; INK 2; CHR$(CH_OJO)
-PRINT AT 1, 10; PAPER 0; INK 7; "MARTERED ZX"
-PRINT AT 2, 4;  PAPER 0; INK 7; "QAOP CURSOR  ESPACIO MARCA  M SALIR"
+textoPeq(90, 8, "MARTERED ZX", 7)
+textoPeq(40, 16, "QAOP CURSOR ESPACIO MARCA M SALIR", 7)
 FOR i = 1 TO 3
     cx(i) = i: cy(i) = 8: cst(i) = 0
     co2(i) = 250: csl(i) = 40: chg(i) = 40: cvi(i) = 30
@@ -438,5 +466,6 @@ PRINT AT 11, 6; PAPER 0; INK 2; " FIN DE LA COLONIA   "
 PRINT AT 12, 6; PAPER 0; INK 2; "                    "
 PRINT AT 13, 6; PAPER 0; INK 2; " SOL "; sol; " PULSA UNA TECLA "
 WHILE INKEY$ = "": WEND
+
 BORDER 0: PAPER 0: INK 7: CLS
 PRINT "MARTERED ZX - FIN"
