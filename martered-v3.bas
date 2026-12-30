@@ -102,6 +102,7 @@ DIM ay AS BYTE
 
 FUNCTION marcada(x AS BYTE, y AS BYTE) AS UBYTE
     DIM kk AS UBYTE
+    IF nm = 0 THEN RETURN 0
     FOR kk = 0 TO nm - 1
         IF mx(kk) = x AND my(kk) = y THEN RETURN kk + 1
     NEXT kk
@@ -196,12 +197,14 @@ DIM bm AS BYTE = -1
 DIM bd AS UINTEGER = 600
 DIM d AS UINTEGER
 DIM kk AS UBYTE
+        IF nm > 0 THEN
         FOR kk = 0 TO nm - 1
             IF mdu(kk) = 0 THEN
                 d = ABS(mx(kk)-cx(i)) + ABS(my(kk)-cy(i))
                 IF d < bd THEN bd = d: bm = kk
             END IF
         NEXT kk
+        END IF
         IF bm >= 0 THEN mdu(bm) = i: cst(i) = 1
     END IF
     IF cst(i) = 1 THEN
