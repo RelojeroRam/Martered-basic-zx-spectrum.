@@ -476,8 +476,7 @@ DIM mk AS UBYTE = marcada(kx, ky)
                 eox(i) = ex(i): eoy(i) = ey(i)
                 bicho(i)
                 IF ex(i) <> eox(i) OR ey(i) <> eoy(i) THEN pintaSuelo(eox(i), eoy(i))
-                PRINT AT OY+ey(i), OX+ex(i); PAPER 2; INK 0; FLASH 0;
-                PRINT CHR$(CH_B0 + ((frame / 10) MOD 2))
+                PRINT AT OY+ey(i), OX+ex(i); PAPER 2; INK 0; FLASH 0; CHR$(CH_B0 + ((frame / 10) MOD 2))
             END IF
         NEXT i
     END IF
