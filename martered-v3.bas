@@ -212,8 +212,9 @@ SUB textoPeq(px AS UBYTE, py AS UBYTE, t AS STRING, tinta AS UBYTE)
 END SUB
 
 SUB mensaje(t AS STRING)
-    PRINT AT 21, 0; PAPER 0; INK 0; "                                "
-    textoPeq(40, 168, t + "            ", 7)
+    PRINT AT 21, 0; PAPER 0; INK 7; "                                "
+    PRINT AT 20, 0; PAPER 0; INK 7; "                                "
+    textoPeq(40, 160, t + "            ", 7)
 END SUB
 
 SUB hud()
