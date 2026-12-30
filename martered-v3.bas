@@ -11,23 +11,23 @@ POKE udg+12,126:POKE udg+13,62:POKE udg+14,62:POKE udg+15,4
 POKE udg+16,28:POKE udg+17,0: POKE udg+18,92: POKE udg+19,126
 POKE udg+20,126:POKE udg+21,62:POKE udg+22,62:POKE udg+23,36
 ' 147 D roca (motas negras) / 148 E roca marcada (cuadro negro)
-POKE udg+24,0: POKE udg+25,36:POKE udg+26,66: POKE udg+27,0
-POKE udg+28,60:POKE udg+29,0: POKE udg+30,36:POKE udg+31,0
+POKE udg+24,0: POKE udg+25,104:POKE udg+26,0: POKE udg+27,36
+POKE udg+28,0:POKE udg+29,66: POKE udg+30,16:POKE udg+31,0
 POKE udg+32,255:POKE udg+33,165:POKE udg+34,195:POKE udg+35,129
 POKE udg+36,189:POKE udg+37,129:POKE udg+38,165:POKE udg+39,255
 ' 149 F veta (rombo) / 150 G veta marcada
-POKE udg+40,24:POKE udg+41,60:POKE udg+42,126:POKE udg+43,255
-POKE udg+44,255:POKE udg+45,126:POKE udg+46,60:POKE udg+47,24
+POKE udg+40,16:POKE udg+41,56:POKE udg+42,124:POKE udg+43,254
+POKE udg+44,252:POKE udg+45,120:POKE udg+46,48:POKE udg+47,0
 POKE udg+48,255:POKE udg+49,153:POKE udg+50,255:POKE udg+51,255
 POKE udg+52,255:POKE udg+53,255:POKE udg+54,153:POKE udg+55,255
 ' 151 H ojo de la nave (rojo sobre negro)
 POKE udg+56,60:POKE udg+57,126:POKE udg+58,219:POKE udg+59,219
 POKE udg+60,126:POKE udg+61,60:POKE udg+62,0:POKE udg+63,0
 ' 152 I / 153 J bicho, dos pasos
-POKE udg+64,0: POKE udg+65,36: POKE udg+66,24: POKE udg+67,129
-POKE udg+68,129:POKE udg+69,24:POKE udg+70,36:POKE udg+71,0
-POKE udg+72,0: POKE udg+73,66: POKE udg+74,36: POKE udg+75,129
-POKE udg+76,129:POKE udg+77,36:POKE udg+78,66:POKE udg+79,0
+POKE udg+64,66: POKE udg+65,36: POKE udg+66,126: POKE udg+67,219
+POKE udg+68,255:POKE udg+69,126:POKE udg+70,36:POKE udg+71,66
+POKE udg+72,129: POKE udg+73,66: POKE udg+74,126: POKE udg+75,219
+POKE udg+76,255:POKE udg+77,126:POKE udg+78,66:POKE udg+79,129
 ' 154 K abono: el cuadrado negro de Malevich
 POKE udg+80,255:POKE udg+81,255:POKE udg+82,255:POKE udg+83,255
 POKE udg+84,255:POKE udg+85,255:POKE udg+86,255:POKE udg+87,255
