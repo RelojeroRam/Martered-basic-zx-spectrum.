@@ -73,7 +73,7 @@ DIM cmt(5) AS UBYTE
 DIM cfl(5) AS UBYTE
 DIM oxp(5) AS BYTE
 DIM oyp(5) AS BYTE
-DIM nal AS UBYTE = 5
+DIM nal AS UBYTE = 3
 DIM ex(3) AS BYTE
 DIM ey(3) AS BYTE
 DIM eon(3) AS UBYTE
@@ -137,7 +137,7 @@ DIM u AS UBYTE
         mhp(u) = mhp(u+1): mdu(u) = mdu(u+1)
     NEXT u
     nm = nm - 1
-    FOR u = 1 TO 5
+    FOR u = 1 TO 3
         IF cst(u) = 2 THEN cst(u) = 0
     NEXT u
 END SUB
@@ -266,7 +266,7 @@ DIM ty AS BYTE = PY
 DIM d AS UINTEGER
 DIM bd AS UINTEGER = 12
     DIM kk AS UBYTE
-    FOR kk = 1 TO 5
+    FOR kk = 1 TO 3
         IF cvi(kk) > 0 AND cst(kk) <> 5 THEN
             d = ABS(cx(kk)-ex(i)) + ABS(cy(kk)-ey(i))
             IF d < bd THEN bd = d: tx = cx(kk): ty = cy(kk)
@@ -280,7 +280,7 @@ DIM bd AS UINTEGER = 12
     ELSE
         ex(i) = ax: ey(i) = ay
     END IF
-    FOR kk = 1 TO 5
+    FOR kk = 1 TO 3
         IF cvi(kk) > 0 AND cst(kk) <> 5 THEN
             IF cx(kk) = ex(i) AND cy(kk) = ey(i) THEN
                 IF cvi(kk) > 12 THEN cvi(kk) = cvi(kk) - 12 ELSE cvi(kk) = 0
@@ -347,7 +347,7 @@ NEXT j
 PRINT AT OY+6, OX+1; PAPER 0; INK 2; CHR$(CH_OJO)
 PRINT AT 1, 10; PAPER 2; INK 0; "MARTERED ZX"
 PRINT AT 2, 4;  PAPER 2; INK 0; "QAOP CURSOR  ESPACIO MARCA  M SALIR"
-FOR i = 1 TO 5
+FOR i = 1 TO 3
     cx(i) = i: cy(i) = 8: cst(i) = 0
     co2(i) = 250: csl(i) = 40: chg(i) = 40: cvi(i) = 30
     oxp(i) = cx(i): oyp(i) = cy(i)
@@ -359,10 +359,12 @@ hud()
 DO
     tecla = INKEY$
     IF tecla = "m" OR tecla = "M" THEN terminar = 1
+    IF frame MOD 4 = 0 THEN
     IF tecla = "q" AND ky > 0  THEN ky = ky - 1: ponCursor()
     IF tecla = "a" AND ky < 12 THEN ky = ky + 1: ponCursor()
     IF tecla = "o" AND kx > 0  THEN kx = kx - 1: ponCursor()
     IF tecla = "p" AND kx < 19 THEN kx = kx + 1: ponCursor()
+    END IF
     IF tecla = " " THEN
 DIM v AS UBYTE = mapa(kx, ky)
 DIM mk AS UBYTE = marcada(kx, ky)
@@ -378,14 +380,14 @@ DIM mk AS UBYTE = marcada(kx, ky)
 
     IF frame MOD 6 = 0 THEN
         anim = (frame / 8) MOD 2
-        FOR i = 1 TO 5
+        FOR i = 1 TO 3
             IF cvi(i) > 0 AND cst(i) <> 5 THEN
                 oxp(i) = cx(i): oyp(i) = cy(i)
                 colono(i)
                 IF cx(i) <> oxp(i) OR cy(i) <> oyp(i) THEN pintaSuelo(oxp(i), oyp(i))
             END IF
         NEXT i
-        FOR i = 1 TO 5
+        FOR i = 1 TO 3
             IF cvi(i) > 0 AND cst(i) <> 5 THEN
                 ch = CH_C0 + anim
                 IF cst(i) = 2 THEN ch = CH_CW
