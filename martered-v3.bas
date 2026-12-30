@@ -326,8 +326,8 @@ END SUB
 ' fuente pequena 4x6, letras y numeros en 60000
 DIM fnt AS UINTEGER = 60000
 ' A-Z 0-9 : espacio, 6 bytes por caracter, 4 bits utiles
-DIM fd(227) AS UBYTE => {6,9,15,9,9,0, 14,9,14,9,14,0, 7,8,8,8,7,0, 14,9,9,9,14,0, 15,8,14,8,15,0, 15,8,14,8,8,0, 7,8,11,9,7,0, 9,9,15,9,9,0, 7,2,2,2,7,0, 7,1,1,9,6,0, 9,10,12,10,9,0, 8,8,8,8,15,0, 9,15,15,9,9,0, 9,13,11,9,9,0, 6,9,9,9,6,0, 14,9,14,8,8,0, 6,9,9,10,5,0, 14,9,14,10,9,0, 7,8,6,1,14,0, 15,2,2,2,2,0, 9,9,9,9,6,0, 9,9,9,9,6,0, 9,9,15,15,9,0, 9,6,6,6,9,0, 9,9,6,2,2,0, 15,1,6,8,15,0, 6,9,11,13,6,0, 2,6,2,2,7,0, 6,9,2,4,15,0, 14,1,6,1,14,0, 9,9,15,1,1,0, 15,8,14,1,14,0, 7,8,14,9,6,0, 15,1,2,4,4,0, 6,9,6,9,6,0, 6,9,7,1,14,0, 0,2,0,2,0,0, 0,0,0,0,0,0}
-FOR i = 0 TO 227: POKE fnt + i, fd(i): NEXT i
+DIM fd(189) AS UBYTE => {7, 5, 7, 5, 5, 6, 5, 6, 5, 6, 3, 4, 4, 4, 3, 6, 5, 5, 5, 6, 7, 4, 6, 4, 7, 7, 4, 6, 4, 4, 3, 4, 5, 5, 3, 5, 5, 7, 5, 5, 7, 2, 2, 2, 7, 1, 1, 1, 5, 2, 5, 6, 4, 6, 5, 4, 4, 4, 4, 7, 5, 7, 7, 5, 5, 5, 7, 7, 7, 5, 2, 5, 5, 5, 2, 6, 5, 6, 4, 4, 2, 5, 5, 6, 3, 6, 5, 6, 5, 5, 3, 4, 2, 1, 6, 7, 2, 2, 2, 2, 5, 5, 5, 5, 7, 5, 5, 5, 5, 2, 5, 5, 7, 7, 5, 5, 2, 2, 2, 5, 5, 5, 2, 2, 2, 7, 1, 2, 4, 7, 2, 5, 5, 5, 2, 2, 6, 2, 2, 7, 2, 5, 2, 4, 7, 6, 1, 2, 1, 6, 5, 5, 7, 1, 1, 7, 4, 6, 1, 6, 3, 4, 6, 5, 2, 7, 1, 2, 2, 2, 2, 5, 2, 5, 2, 2, 5, 3, 1, 6, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0}
+FOR i = 0 TO 189: POKE fnt + i, fd(i): NEXT i
 
 SUB textoPeq(px AS UBYTE, py AS UBYTE, t AS STRING, tinta AS UBYTE)
     DIM n AS UBYTE
@@ -335,16 +335,16 @@ SUB textoPeq(px AS UBYTE, py AS UBYTE, t AS STRING, tinta AS UBYTE)
     DIM r AS UBYTE
     DIM b AS UBYTE
     DIM bits AS UBYTE
-    FOR n = 1 TO LEN(t)
+    FOR n = 0 TO LEN(t) - 1
         c = CODE(t(n))
         IF c >= 65 AND c <= 90 THEN c = c - 65
         IF c >= 48 AND c <= 57 THEN c = c - 48 + 26
         IF c = 58 THEN c = 36
         IF c = 32 THEN c = 37
-        FOR r = 0 TO 5
-            bits = PEEK(fnt + c * 6 + r)
-            FOR b = 0 TO 3
-                IF bits BAND (8 >> b) THEN PLOT INK tinta; px + (n - 1) * 5 + b, 175 - py - r
+        FOR r = 0 TO 4
+            bits = PEEK(fnt + c * 5 + r)
+            FOR b = 0 TO 2
+                IF bits BAND (4 >> b) THEN PLOT INK tinta; px + n * 4 + b, 175 - py - r
             NEXT b
         NEXT r
     NEXT n
