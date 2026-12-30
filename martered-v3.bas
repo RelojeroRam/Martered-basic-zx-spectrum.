@@ -452,7 +452,7 @@ DIM mk AS UBYTE = marcada(kx, ky)
             IF cvi(i) > 0 AND cst(i) <> 5 THEN
                 ch = CH_C0 + anim
                 IF cst(i) = 2 THEN ch = CH_CW
-                PRINT AT OY+cy(i), OX+cx(i); PAPER 2; INK 0; FLASH (cfl(i) > 0); CHR$(ch)
+                PRINT AT OY+cy(i), OX+cx(i); PAPER 2; INK 0; FLASH (cfl(i) > 0 OR (cx(i) = kx AND cy(i) = ky)); CHR$(ch)
             END IF
         NEXT i
     END IF
