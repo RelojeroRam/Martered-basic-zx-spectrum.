@@ -392,7 +392,7 @@ DIM ry AS BYTE
             BEEP 0.015, 24 + INT(RND * 24)
             PAUSE 35
             pintaSuelo(rx, ry)
-            BEEP 0.015, 36 + INT(RND * 24)
+            IF mapa(rx,ry) = 1 THEN BEEP 0.06, -12 ELSE BEEP 0.03, 30
             PAUSE 20
         END IF
     NEXT kk
