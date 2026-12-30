@@ -203,22 +203,22 @@ END SUB
 
 SUB mensaje(t AS STRING)
     PRINT AT 21, 0; PAPER 0; INK 0; "                                "
-    textoPeq(40, 168, t, 7)
+    PRINT AT 22, 0; PAPER 0; INK 0; "                                "
+    textoPeq(40, 168, t + "            ", 7)
 END SUB
 
 SUB hud()
     sol = frame / 1500
-    PRINT AT 19, 0; PAPER 0; INK 0; "                                "
     PRINT AT 19, 5; PAPER 0; INK 7; CHR$(157)
-    IF piedra < 10 THEN textoPeq(48, 152, STR(piedra), 2) ELSE textoPeq(48, 152, STR(piedra), 7)
+    IF piedra < 10 THEN textoPeq(48, 152, STR(piedra) + "  ", 2) ELSE textoPeq(48, 152, STR(piedra) + "  ", 7)
     PRINT AT 19, 8; PAPER 0; INK 7; CHR$(158)
-    IF metal < 5 THEN textoPeq(72, 152, STR(metal), 2) ELSE textoPeq(72, 152, STR(metal), 7)
+    IF metal < 5 THEN textoPeq(72, 152, STR(metal) + "  ", 2) ELSE textoPeq(72, 152, STR(metal) + "  ", 7)
     PRINT AT 19, 11; PAPER 0; INK 7; CHR$(159)
-    IF racion < 15 THEN textoPeq(96, 152, STR(racion), 2) ELSE textoPeq(96, 152, STR(racion), 7)
+    IF racion < 15 THEN textoPeq(96, 152, STR(racion) + " ", 2) ELSE textoPeq(96, 152, STR(racion) + " ", 7)
     PRINT AT 19, 14; PAPER 0; INK 7; CHR$(160)
-    IF nave < 60 THEN textoPeq(120, 152, STR(nave), 2) ELSE textoPeq(120, 152, STR(nave), 7)
+    IF nave < 60 THEN textoPeq(120, 152, STR(nave) + " ", 2) ELSE textoPeq(120, 152, STR(nave) + " ", 7)
     PRINT AT 19, 18; PAPER 0; INK 7; CHR$(156)
-    textoPeq(152, 152, STR(sol), 7)
+    textoPeq(152, 152, STR(sol) + "  ", 7)
 END SUB
 
 SUB colono(i AS UBYTE)
@@ -473,7 +473,7 @@ DIM mk AS UBYTE = marcada(kx, ky)
     END IF
 
     IF frame MOD 1500 = 750 THEN tormenta()
-    IF frame MOD 25 = 0 THEN hud()
+    IF frame MOD 100 = 0 THEN hud()
 
     frame = frame + 1
     PAUSE 1
