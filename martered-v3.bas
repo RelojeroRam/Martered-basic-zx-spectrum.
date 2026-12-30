@@ -23,11 +23,11 @@ POKE udg+52,255:POKE udg+53,255:POKE udg+54,153:POKE udg+55,255
 ' 151 H ojo de la nave (rojo sobre negro)
 POKE udg+56,60:POKE udg+57,126:POKE udg+58,219:POKE udg+59,219
 POKE udg+60,126:POKE udg+61,60:POKE udg+62,0:POKE udg+63,0
-' 152 I / 153 J bicho, dos pasos
-POKE udg+64,60: POKE udg+65,126: POKE udg+66,255: POKE udg+67,219
-POKE udg+68,255:POKE udg+69,255:POKE udg+70,255:POKE udg+71,165
-POKE udg+72,24: POKE udg+73,60: POKE udg+74,126: POKE udg+75,219
-POKE udg+76,255:POKE udg+77,255:POKE udg+78,255:POKE udg+79,90
+' 152 I / 153 J Kuatros, pokes de Jose, tinta negra fondo rojo
+POKE udg+64,109: POKE udg+65,109: POKE udg+66,77: POKE udg+67,109
+POKE udg+68,109:POKE udg+69,109:POKE udg+70,149:POKE udg+71,149
+POKE udg+72,8: POKE udg+73,109: POKE udg+74,77: POKE udg+75,109
+POKE udg+76,109:POKE udg+77,219:POKE udg+78,219:POKE udg+79,73
 ' 154 K abono: el cuadrado negro de Malevich
 POKE udg+80,255:POKE udg+81,255:POKE udg+82,255:POKE udg+83,255
 POKE udg+84,255:POKE udg+85,255:POKE udg+86,255:POKE udg+87,255
