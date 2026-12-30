@@ -340,38 +340,17 @@ END SUB
 
 SUB bicho(i AS UBYTE)
     IF eon(i) = 0 THEN RETURN
-DIM tx AS BYTE = PX
-DIM ty AS BYTE = PY
-DIM d AS UINTEGER
-DIM bd AS UINTEGER = 12
-    DIM kk AS UBYTE
-    FOR kk = 1 TO 3
-        IF cvi(kk) > 0 AND cst(kk) <> 5 THEN
-            d = ABS(cx(kk)-ex(i)) + ABS(cy(kk)-ey(i))
-            IF d < bd THEN bd = d: tx = cx(kk): ty = cy(kk)
-        END IF
-    NEXT kk
-    ax = ex(i): ay = ey(i)
-    IF avanza(tx, ty) = 1 AND tx = PX AND ty = PY THEN
-        IF nave > 8 THEN nave = nave - 8 ELSE nave = 0
-        mensaje("ATAKAN EL MODULO")
-        ex(i) = 19: ey(i) = 4 + INT(RND * 5)
-    ELSE
-        ex(i) = ax: ey(i) = ay
-    END IF
-    FOR kk = 1 TO 3
-        IF cvi(kk) > 0 AND cst(kk) <> 5 THEN
-            IF cx(kk) = ex(i) AND cy(kk) = ey(i) THEN
-                IF cvi(kk) > 12 THEN cvi(kk) = cvi(kk) - 12 ELSE cvi(kk) = 0
-                cfl(kk) = 4
-                IF cvi(kk) = 0 THEN
-                    nal = nal - 1
-                    mensaje("PERDIDO UN COLONO")
-                    pintaSuelo(cx(kk), cy(kk))
-                END IF
-            END IF
-        END IF
-    NEXT kk
+    DIM dir AS UBYTE = INT(RND * 5)
+    DIM nx AS BYTE = ex(i)
+    DIM ny AS BYTE = ey(i)
+    IF dir = 0 THEN ny = ny - 1
+    IF dir = 1 THEN ny = ny + 1
+    IF dir = 2 THEN nx = nx - 1
+    IF dir = 3 THEN nx = nx + 1
+    IF dir = 4 THEN RETURN
+    IF nx < 0 OR nx > 19 OR ny < 0 OR ny > 12 THEN RETURN
+    IF mapa(nx, ny) <> 0 THEN RETURN
+    ex(i) = nx: ey(i) = ny
 END SUB
 
 SUB tormenta()
