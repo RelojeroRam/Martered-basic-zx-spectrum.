@@ -157,23 +157,51 @@ DIM dy AS BYTE = 0
     RETURN 0
 END FUNCTION
 
+' fuente pequena 4x6, letras y numeros en 60000
+DIM fnt AS UINTEGER = 60000
+' A-Z 0-9 : espacio, 6 bytes por caracter, 4 bits utiles
+DIM fd(189) AS UBYTE => {7, 5, 7, 5, 5, 6, 5, 6, 5, 6, 3, 4, 4, 4, 3, 6, 5, 5, 5, 6, 7, 4, 6, 4, 7, 7, 4, 6, 4, 4, 3, 4, 5, 5, 3, 5, 5, 7, 5, 5, 7, 2, 2, 2, 7, 1, 1, 1, 5, 2, 5, 6, 4, 6, 5, 4, 4, 4, 4, 7, 5, 7, 7, 5, 5, 5, 7, 7, 7, 5, 2, 5, 5, 5, 2, 6, 5, 6, 4, 4, 2, 5, 5, 6, 3, 6, 5, 6, 5, 5, 3, 4, 2, 1, 6, 7, 2, 2, 2, 2, 5, 5, 5, 5, 7, 5, 5, 5, 5, 2, 5, 5, 7, 7, 5, 5, 2, 2, 2, 5, 5, 5, 2, 2, 2, 7, 1, 2, 4, 7, 2, 5, 5, 5, 2, 2, 6, 2, 2, 7, 2, 5, 2, 4, 7, 6, 1, 2, 1, 6, 5, 5, 7, 1, 1, 7, 4, 6, 1, 6, 3, 4, 6, 5, 2, 7, 1, 2, 2, 2, 2, 5, 2, 5, 2, 2, 5, 3, 1, 6, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0}
+FOR i = 0 TO 189: POKE fnt + i, fd(i): NEXT i
+
+SUB textoPeq(px AS UBYTE, py AS UBYTE, t AS STRING, tinta AS UBYTE)
+    DIM n AS UBYTE
+    DIM c AS UBYTE
+    DIM r AS UBYTE
+    DIM b AS UBYTE
+    DIM bits AS UBYTE
+    FOR n = 0 TO LEN(t) - 1
+        c = CODE(t(n))
+        IF c >= 65 AND c <= 90 THEN c = c - 65
+        IF c >= 48 AND c <= 57 THEN c = c - 48 + 26
+        IF c = 58 THEN c = 36
+        IF c = 32 THEN c = 37
+        FOR r = 0 TO 4
+            bits = PEEK(fnt + c * 5 + r)
+            FOR b = 0 TO 2
+                IF bits BAND (4 >> b) THEN PLOT INK tinta; px + n * 4 + b, 175 - py - r
+            NEXT b
+        NEXT r
+    NEXT n
+END SUB
+
 SUB mensaje(t AS STRING)
-    PRINT AT 22, OX-1; PAPER 0; INK 7; FLASH 0; "                    "
-    PRINT AT 22, OX-1; PAPER 0; INK 7; t
+    PRINT AT 21, 0; PAPER 0; INK 0; "                                "
+    textoPeq(40, 168, t, 7)
 END SUB
 
 SUB hud()
     sol = frame / 1500
-    PRINT AT 20, OX-1; PAPER 0; INK 7; FLASH 0; "                    "
-    PRINT AT 20, OX-1; PAPER 0; INK 7; "P:";
-    IF piedra < 10 THEN PRINT PAPER 0; INK 2; piedra; ELSE PRINT PAPER 0; INK 7; piedra;
-    PRINT PAPER 0; INK 7; " M:";
-    IF metal < 5 THEN PRINT PAPER 0; INK 2; metal; ELSE PRINT PAPER 0; INK 7; metal;
-    PRINT PAPER 0; INK 7; " R:";
-    IF racion < 15 THEN PRINT PAPER 0; INK 2; racion; ELSE PRINT PAPER 0; INK 7; racion;
-    PRINT PAPER 0; INK 7; " NAVE:";
-    IF nave < 60 THEN PRINT PAPER 0; INK 2; nave; ELSE PRINT PAPER 0; INK 7; nave;
-    PRINT PAPER 0; INK 7; " SOL:"; sol
+    PRINT AT 19, 0; PAPER 0; INK 0; "                                "
+    textoPeq(40, 152, "P:", 7)
+    IF piedra < 10 THEN textoPeq(48, 152, STR(piedra), 2) ELSE textoPeq(48, 152, STR(piedra), 7)
+    textoPeq(64, 152, "M:", 7)
+    IF metal < 5 THEN textoPeq(72, 152, STR(metal), 2) ELSE textoPeq(72, 152, STR(metal), 7)
+    textoPeq(88, 152, "R:", 7)
+    IF racion < 15 THEN textoPeq(96, 152, STR(racion), 2) ELSE textoPeq(96, 152, STR(racion), 7)
+    textoPeq(112, 152, "NAVE:", 7)
+    IF nave < 60 THEN textoPeq(132, 152, STR(nave), 2) ELSE textoPeq(132, 152, STR(nave), 7)
+    textoPeq(148, 152, "SOL:", 7)
+    textoPeq(164, 152, STR(sol), 7)
 END SUB
 
 SUB colono(i AS UBYTE)
@@ -323,32 +351,6 @@ SUB ponCursor()
 END SUB
 
 
-' fuente pequena 4x6, letras y numeros en 60000
-DIM fnt AS UINTEGER = 60000
-' A-Z 0-9 : espacio, 6 bytes por caracter, 4 bits utiles
-DIM fd(189) AS UBYTE => {7, 5, 7, 5, 5, 6, 5, 6, 5, 6, 3, 4, 4, 4, 3, 6, 5, 5, 5, 6, 7, 4, 6, 4, 7, 7, 4, 6, 4, 4, 3, 4, 5, 5, 3, 5, 5, 7, 5, 5, 7, 2, 2, 2, 7, 1, 1, 1, 5, 2, 5, 6, 4, 6, 5, 4, 4, 4, 4, 7, 5, 7, 7, 5, 5, 5, 7, 7, 7, 5, 2, 5, 5, 5, 2, 6, 5, 6, 4, 4, 2, 5, 5, 6, 3, 6, 5, 6, 5, 5, 3, 4, 2, 1, 6, 7, 2, 2, 2, 2, 5, 5, 5, 5, 7, 5, 5, 5, 5, 2, 5, 5, 7, 7, 5, 5, 2, 2, 2, 5, 5, 5, 2, 2, 2, 7, 1, 2, 4, 7, 2, 5, 5, 5, 2, 2, 6, 2, 2, 7, 2, 5, 2, 4, 7, 6, 1, 2, 1, 6, 5, 5, 7, 1, 1, 7, 4, 6, 1, 6, 3, 4, 6, 5, 2, 7, 1, 2, 2, 2, 2, 5, 2, 5, 2, 2, 5, 3, 1, 6, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0}
-FOR i = 0 TO 189: POKE fnt + i, fd(i): NEXT i
-
-SUB textoPeq(px AS UBYTE, py AS UBYTE, t AS STRING, tinta AS UBYTE)
-    DIM n AS UBYTE
-    DIM c AS UBYTE
-    DIM r AS UBYTE
-    DIM b AS UBYTE
-    DIM bits AS UBYTE
-    FOR n = 0 TO LEN(t) - 1
-        c = CODE(t(n))
-        IF c >= 65 AND c <= 90 THEN c = c - 65
-        IF c >= 48 AND c <= 57 THEN c = c - 48 + 26
-        IF c = 58 THEN c = 36
-        IF c = 32 THEN c = 37
-        FOR r = 0 TO 4
-            bits = PEEK(fnt + c * 5 + r)
-            FOR b = 0 TO 2
-                IF bits BAND (4 >> b) THEN PLOT INK tinta; px + n * 4 + b, 175 - py - r
-            NEXT b
-        NEXT r
-    NEXT n
-END SUB
 
 BORDER 0: PAPER 0: INK 7: CLS
 FOR i = 0 TO 19
