@@ -340,6 +340,7 @@ END SUB
 
 SUB bicho(i AS UBYTE)
     IF eon(i) = 0 THEN RETURN
+    IF INT(RND * 4) <> 0 THEN RETURN
     DIM dir AS UBYTE = INT(RND * 5)
     DIM nx AS BYTE = ex(i)
     DIM ny AS BYTE = ey(i)
