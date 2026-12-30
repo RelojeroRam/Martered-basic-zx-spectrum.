@@ -204,13 +204,13 @@ SUB textoPeq(px AS UBYTE, py AS UBYTE, t AS STRING, tinta AS UBYTE)
         IF c = 32 THEN c = 37
         FOR r = 0 TO 4
             FOR b = 0 TO 2
-                PLOT INK 0; px + n * 4 + b, 191 - py - r
+                PLOT INK 0; PAPER 0; px + n * 4 + b, 191 - py - r
             NEXT b
         NEXT r
         FOR r = 0 TO 4
             bits = PEEK(fnt + c * 5 + r)
             FOR b = 0 TO 2
-                IF bits BAND (4 >> b) THEN PLOT INK tinta; px + n * 4 + b, 191 - py - r
+                IF bits BAND (4 >> b) THEN PLOT INK tinta; PAPER 0; px + n * 4 + b, 191 - py - r
             NEXT b
         NEXT r
     NEXT n
