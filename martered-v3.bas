@@ -487,8 +487,16 @@ DIM mk AS UBYTE = marcada(kx, ky)
     IF frame MOD 900 = 450 AND nen < 4 THEN
         FOR i = 0 TO 3
             IF eon(i) = 0 THEN
-                eon(i) = 1: ex(i) = 19: ey(i) = 4 + INT(RND * 5)
+                DIM ey2 AS BYTE = 4 + INT(RND * 5)
+                DIM libre2 AS UBYTE = 1
+                DIM u2 AS UBYTE
+                FOR u2 = 0 TO 3
+                    IF eon(u2) = 1 AND ex(u2) = 18 AND ey(u2) = ey2 THEN libre2 = 0
+                NEXT u2
+                IF libre2 = 1 AND mapa(18, ey2) = 0 THEN
+                eon(i) = 1: ex(i) = 18: ey(i) = ey2
                 nen = nen + 1: mensaje("ALGO SALE DE LA OQUEDAD"): BEEP 0.03, 0: BEEP 0.03, -5: BEEP 0.03, 0
+                END IF
                 EXIT FOR
             END IF
         NEXT i
