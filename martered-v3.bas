@@ -388,7 +388,6 @@ DIM ry AS BYTE
         rx = 5 + INT(RND * 11): ry = INT(RND * 13)
         IF mapa(rx, ry) = 0 AND NOT (rx = PX AND ry = PY) THEN
             IF RND < 0.75 THEN mapa(rx,ry) = 1 ELSE mapa(rx,ry) = 2
-            PRINT AT OY+ry, OX+rx; PAPER 2; INK 0; FLASH 1; " "
             BEEP 0.015, 24 + INT(RND * 24)
             PAUSE 35
             pintaSuelo(rx, ry)
