@@ -413,6 +413,10 @@ END SUB
 
 
 BORDER 0: PAPER 0: INK 7: CLS
+LOAD "" CODE 16384
+textoPeq(88, 170, "PULSA UNA TECLA", 7)
+WHILE INKEY$ = "": PAUSE 25: textoPeq(88, 170, "               ", 7): PAUSE 25: textoPeq(88, 170, "PULSA UNA TECLA", 7): WEND
+BORDER 0: PAPER 0: INK 7: CLS
 FOR i = 0 TO 19
     FOR j = 0 TO 12
         mapa(i, j) = 0
