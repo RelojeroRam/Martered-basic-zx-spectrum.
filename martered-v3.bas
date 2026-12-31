@@ -104,6 +104,7 @@ DIM eox(3) AS BYTE
 DIM eoy(3) AS BYTE
 DIM ean(3) AS UBYTE
 DIM etp(3) AS UBYTE
+DIM edir(3) AS UBYTE
 DIM nen AS UBYTE = 0
 DIM piedra AS UBYTE = 0
 DIM metal AS UBYTE = 0
@@ -130,6 +131,15 @@ DIM hs AS UBYTE
 DIM h1 AS UBYTE = 0
 DIM ch AS UBYTE
 DIM ay AS BYTE
+
+FUNCTION espejo(v AS UBYTE) AS UBYTE
+    DIM r AS UBYTE = 0
+    DIM b AS UBYTE
+    FOR b = 0 TO 7
+        IF v BAND (128 >> b) THEN r = r + (1 << b)
+    NEXT b
+    RETURN r
+END FUNCTION
 
 FUNCTION marcada(x AS BYTE, y AS BYTE) AS UBYTE
     DIM kk AS UBYTE
@@ -399,6 +409,8 @@ SUB bicho(i AS UBYTE)
         IF u <> i AND eon(u) = 1 AND ex(u) = nx AND ey(u) = ny THEN RETURN
     NEXT u
     IF etp(i) = 2 AND mapa(nx, ny) = 1 THEN mapa(nx, ny) = 0: BEEP 0.05, -18
+    IF nx > ex(i) THEN edir(i) = 1
+    IF nx < ex(i) THEN edir(i) = 0
     ex(i) = nx: ey(i) = ny
 END SUB
 
@@ -428,6 +440,15 @@ END SUB
 
 
 
+' espejos enemigos 165-170 generados en BASIC puro
+FOR i = 0 TO 7
+    POKE udg+168+i, espejo(PEEK(udg+64+i))
+    POKE udg+176+i, espejo(PEEK(udg+72+i))
+    POKE udg+184+i, espejo(PEEK(udg+136+i))
+    POKE udg+192+i, espejo(PEEK(udg+144+i))
+    POKE udg+200+i, espejo(PEEK(udg+152+i))
+    POKE udg+208+i, espejo(PEEK(udg+160+i))
+NEXT i
 BORDER 0: PAPER 0: INK 7: CLS
 LOAD "" CODE 16384
 PRINT AT 21, 0; PAPER 0; INK 2; "                                "
@@ -527,7 +548,7 @@ DIM mk AS UBYTE = marcada(kx, ky)
                 IF ex(i) <> eox(i) OR ey(i) <> eoy(i) THEN pintaSuelo(eox(i), eoy(i)): ean(i) = 25
                 DIM ef AS UBYTE = 0
                 IF ean(i) > 0 THEN ean(i) = ean(i) - 10: ef = (frame / 10) MOD 2
-                PRINT AT OY+ey(i), OX+ex(i); PAPER 2; INK 0; FLASH 0; CHR$(CH_B0 + (etp(i) = 1) * 9 + (etp(i) = 2) * 11 + ef)
+                PRINT AT OY+ey(i), OX+ex(i); PAPER 2; INK 0; FLASH 0; CHR$(CH_B0 + (etp(i) = 1) * 9 + (etp(i) = 2) * 11 + edir(i) * (13 - etp(i) * 2) + ef)
             END IF
         NEXT i
     END IF
