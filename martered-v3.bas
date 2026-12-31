@@ -48,6 +48,11 @@ POKE udg+124,60:POKE udg+125,60:POKE udg+126,60:POKE udg+127,0
 POKE udg+128,255:POKE udg+129,129:POKE udg+130,189:POKE udg+131,189
 POKE udg+132,129:POKE udg+133,255:POKE udg+134,0:POKE udg+135,0
 
+' 161 mordedor frame1 / 162 frame2, pokes Jose editor
+POKE udg+136,0:POKE udg+137,16:POKE udg+138,32:POKE udg+139,63
+POKE udg+140,87:POKE udg+141,255:POKE udg+142,254:POKE udg+143,84
+POKE udg+144,8:POKE udg+145,16:POKE udg+146,63:POKE udg+147,87
+POKE udg+148,255:POKE udg+149,255:POKE udg+150,82:POKE udg+151,137
 ' ---- encuadre: el campo 20x13 vive centrado, marco negro alrededor
 CONST OX = 6
 CONST OY = 5          ' esquina del area de juego
@@ -93,6 +98,7 @@ DIM eon(3) AS UBYTE
 DIM eox(3) AS BYTE
 DIM eoy(3) AS BYTE
 DIM ean(3) AS UBYTE
+DIM etp(3) AS UBYTE
 DIM nen AS UBYTE = 0
 DIM piedra AS UBYTE = 0
 DIM metal AS UBYTE = 0
@@ -363,6 +369,7 @@ SUB bicho(i AS UBYTE)
     IF eon(i) = 0 THEN RETURN
     IF INT(RND * 4) <> 0 THEN RETURN
     DIM dir AS UBYTE = INT(RND * 5)
+    IF etp(i) = 1 AND RND < 0.3 THEN dir = 2
     DIM nx AS BYTE = ex(i)
     DIM ny AS BYTE = ey(i)
     IF dir = 0 THEN ny = ny - 1
@@ -494,7 +501,7 @@ DIM mk AS UBYTE = marcada(kx, ky)
                 IF ex(i) <> eox(i) OR ey(i) <> eoy(i) THEN pintaSuelo(eox(i), eoy(i)): ean(i) = 25
                 DIM ef AS UBYTE = 0
                 IF ean(i) > 0 THEN ean(i) = ean(i) - 10: ef = (frame / 10) MOD 2
-                PRINT AT OY+ey(i), OX+ex(i); PAPER 2; INK 0; FLASH 0; CHR$(CH_B0 + ef)
+                PRINT AT OY+ey(i), OX+ex(i); PAPER 2; INK 0; FLASH 0; CHR$(CH_B0 + etp(i) * 9 + ef)
             END IF
         NEXT i
     END IF
@@ -509,7 +516,7 @@ DIM mk AS UBYTE = marcada(kx, ky)
                     IF eon(u2) = 1 AND ex(u2) = 18 AND ey(u2) = ey2 THEN libre2 = 0
                 NEXT u2
                 IF libre2 = 1 AND mapa(18, ey2) = 0 THEN
-                eon(i) = 1: ex(i) = 18: ey(i) = ey2
+                eon(i) = 1: ex(i) = 18: ey(i) = ey2: etp(i) = INT(RND * 2)
                 nen = nen + 1: mensaje("ALGO SALE DE LA OQUEDAD"): BEEP 0.03, 0: BEEP 0.03, -5: BEEP 0.03, 0
                 END IF
                 EXIT FOR
