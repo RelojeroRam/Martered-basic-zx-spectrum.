@@ -23,41 +23,24 @@ POKE udg+52,255:POKE udg+53,255:POKE udg+54,153:POKE udg+55,255
 ' 151 H ojo de la nave (rojo sobre negro)
 POKE udg+56,60:POKE udg+57,126:POKE udg+58,219:POKE udg+59,219
 POKE udg+60,126:POKE udg+61,60:POKE udg+62,0:POKE udg+63,0
-' 152 I / 153 J Kuatros, pokes de Jose, tinta negra fondo rojo
-POKE udg+64,8: POKE udg+65,126: POKE udg+66,94: POKE udg+67,126
-POKE udg+68,126:POKE udg+69,255:POKE udg+70,255:POKE udg+71,169
-POKE udg+72,126: POKE udg+73,94: POKE udg+74,126: POKE udg+75,126
-POKE udg+76,126:POKE udg+77,126:POKE udg+78,85:POKE udg+79,149
-' 154 K abono: el cuadrado negro de Malevich
-POKE udg+80,255:POKE udg+81,255:POKE udg+82,255:POKE udg+83,255
-POKE udg+84,255:POKE udg+85,255:POKE udg+86,255:POKE udg+87,255
-' 155 L oquedad: rayas rojas sobre negro
-POKE udg+88,0: POKE udg+89,0: POKE udg+90,102:POKE udg+91,0
-POKE udg+92,0: POKE udg+93,60:POKE udg+94,0:POKE udg+95,0
-
-
-' 156 sol / 157 piedra / 158 metal / 159 racion / 160 nave, iconos HUD
-POKE udg+96,146:POKE udg+97,84:POKE udg+98,56:POKE udg+99,254
-POKE udg+100,56:POKE udg+101,84:POKE udg+102,146:POKE udg+103,0
-POKE udg+104,0:POKE udg+105,60:POKE udg+106,126:POKE udg+107,255
-POKE udg+108,255:POKE udg+109,126:POKE udg+110,60:POKE udg+111,0
-POKE udg+112,24:POKE udg+113,60:POKE udg+114,126:POKE udg+115,255
-POKE udg+116,255:POKE udg+117,126:POKE udg+118,60:POKE udg+119,24
-POKE udg+120,60:POKE udg+121,126:POKE udg+122,126:POKE udg+123,60
-POKE udg+124,60:POKE udg+125,60:POKE udg+126,60:POKE udg+127,0
-POKE udg+128,255:POKE udg+129,129:POKE udg+130,189:POKE udg+131,189
-POKE udg+132,129:POKE udg+133,255:POKE udg+134,0:POKE udg+135,0
-
-' 161 mordedor frame1 / 162 frame2, pokes Jose editor
-POKE udg+136,0:POKE udg+137,16:POKE udg+138,32:POKE udg+139,63
-POKE udg+140,87:POKE udg+141,255:POKE udg+142,254:POKE udg+143,84
-POKE udg+144,8:POKE udg+145,16:POKE udg+146,63:POKE udg+147,87
-POKE udg+148,255:POKE udg+149,255:POKE udg+150,82:POKE udg+151,137
-' 163 comepiedras frame1 / 164 frame2, pokes Jose editor
-POKE udg+152,0:POKE udg+153,0:POKE udg+154,0:POKE udg+155,189
-POKE udg+156,239:POKE udg+157,189:POKE udg+158,189:POKE udg+159,149
-POKE udg+160,0:POKE udg+161,60:POKE udg+162,44:POKE udg+163,255
-POKE udg+164,189:POKE udg+165,169:POKE udg+166,169:POKE udg+167,169
+' 152 oquedad
+POKE udg+64,0: POKE udg+65,0: POKE udg+66,102: POKE udg+67,0
+POKE udg+68,0: POKE udg+69,60: POKE udg+70,0: POKE udg+71,0
+' 153-154 Kuatros izq, pokes Jose
+POKE udg+72,8: POKE udg+73,126: POKE udg+74,94: POKE udg+75,126
+POKE udg+76,126:POKE udg+77,255:POKE udg+78,255:POKE udg+79,169
+POKE udg+80,126: POKE udg+81,94: POKE udg+82,126: POKE udg+83,126
+POKE udg+84,126:POKE udg+85,126:POKE udg+86,85:POKE udg+87,149
+' 157-158 mordedor izq, pokes Jose
+POKE udg+104,0:POKE udg+105,16:POKE udg+106,32:POKE udg+107,63
+POKE udg+108,87:POKE udg+109,255:POKE udg+110,254:POKE udg+111,84
+POKE udg+112,8:POKE udg+113,16:POKE udg+114,63:POKE udg+115,87
+POKE udg+116,255:POKE udg+117,255:POKE udg+118,82:POKE udg+119,137
+' 161-162 comepiedras izq, pokes Jose
+POKE udg+136,0:POKE udg+137,0:POKE udg+138,0:POKE udg+139,189
+POKE udg+140,239:POKE udg+141,189:POKE udg+142,189:POKE udg+143,149
+POKE udg+144,0:POKE udg+145,60:POKE udg+146,44:POKE udg+147,255
+POKE udg+148,189:POKE udg+149,169:POKE udg+150,169:POKE udg+151,169
 ' ---- encuadre: el campo 20x13 vive centrado, marco negro alrededor
 CONST OX = 6
 CONST OY = 5          ' esquina del area de juego
@@ -71,10 +54,9 @@ CONST CH_ROCM = 148
 CONST CH_VET = 149
 CONST CH_VETM = 150
 CONST CH_OJO = 151
-CONST CH_B0 = 152
-CONST CH_B1 = 153
-CONST CH_ABO = 154
-CONST CH_CUE = 155
+CONST CH_CUE = 152
+CONST CH_B0 = 153
+CONST CH_ABO = 143
 
 DIM mapa(19,12) AS UBYTE
 DIM mx(4) AS BYTE
@@ -267,14 +249,35 @@ SUB retrato(c AS UBYTE)
     IF o = 3 THEN PLOT INK 7; px-4, py-7: PLOT INK 7; px+4, py-7
 END SUB
 
+SUB iconoHUD(t AS UBYTE, px AS UBYTE, py AS UBYTE)
+    IF t = 0 THEN
+        PLOT INK 7; px+1, py: DRAW INK 7; 1, 0
+        PLOT INK 7; px, py+1: DRAW INK 7; 3, 0
+        PLOT INK 7; px+1, py+2: DRAW INK 7; 1, 0
+    ELSEIF t = 1 THEN
+        PLOT INK 7; px+1, py
+        PLOT INK 7; px, py+1: DRAW INK 7; 2, 0
+        PLOT INK 7; px+1, py+2
+    ELSEIF t = 2 THEN
+        PLOT INK 7; px, py: DRAW INK 7; 3, 0
+        PLOT INK 7; px, py+1: PLOT INK 7; px+3, py+1
+        PLOT INK 7; px, py+2: DRAW INK 7; 3, 0
+    ELSEIF t = 3 THEN
+        PLOT INK 7; px, py: DRAW INK 7; 4, 0
+        PLOT INK 7; px, py+1: PLOT INK 7; px+4, py+1
+        PLOT INK 7; px, py+2: DRAW INK 7; 4, 0
+    ELSE
+        PLOT INK 7; px+2, py: PLOT INK 7; px+2, py+4
+        PLOT INK 7; px, py+2: DRAW INK 7; 4, 0
+        PLOT INK 7; px+1, py+1: PLOT INK 7; px+3, py+1
+        PLOT INK 7; px+1, py+3: PLOT INK 7; px+3, py+3
+    END IF
+END SUB
+
 SUB hud()
     sol = frame / 1500
     IF h1 = 0 THEN
-        PRINT AT 19, 5; PAPER 0; INK 7; CHR$(157)
-        PRINT AT 19, 8; PAPER 0; INK 7; CHR$(158)
-        PRINT AT 19, 11; PAPER 0; INK 7; CHR$(159)
-        PRINT AT 19, 14; PAPER 0; INK 7; CHR$(160)
-        PRINT AT 19, 18; PAPER 0; INK 7; CHR$(156)
+        iconoHUD(0,40,153): iconoHUD(1,64,153): iconoHUD(2,88,153): iconoHUD(3,112,153): iconoHUD(4,144,153)
         h1 = 1: hp = 255: hm = 255: hr = 255: hn = 255: hs = 255
     END IF
     IF piedra <> hp THEN
@@ -467,14 +470,14 @@ END SUB
 
 
 
-' espejos enemigos 165-170 generados en BASIC puro
+' espejos 155-156 159-160 163-164 dentro 144-164
 FOR i = 0 TO 7
-    POKE udg+168+i, espejo(PEEK(udg+64+i))
-    POKE udg+176+i, espejo(PEEK(udg+72+i))
-    POKE udg+184+i, espejo(PEEK(udg+136+i))
-    POKE udg+192+i, espejo(PEEK(udg+144+i))
-    POKE udg+200+i, espejo(PEEK(udg+152+i))
-    POKE udg+208+i, espejo(PEEK(udg+160+i))
+    POKE udg+88+i, espejo(PEEK(udg+72+i))
+    POKE udg+96+i, espejo(PEEK(udg+80+i))
+    POKE udg+120+i, espejo(PEEK(udg+104+i))
+    POKE udg+128+i, espejo(PEEK(udg+112+i))
+    POKE udg+152+i, espejo(PEEK(udg+136+i))
+    POKE udg+160+i, espejo(PEEK(udg+144+i))
 NEXT i
 BORDER 0: PAPER 0: INK 7: CLS
 LOAD "" CODE 16384
@@ -574,8 +577,7 @@ DIM mk AS UBYTE = marcada(kx, ky)
             IF cvi(i) > 0 AND cst(i) <> 5 THEN
                 ch = CH_C0 + anim
                 IF cst(i) = 2 THEN ch = CH_CW
-                PRINT AT OY+cy(i), OX+cx(i); PAPER 2; INK 0; FLASH (cfl(i) > 0 OR (cx(i) = kx AND cy(i) = ky)); CHR$(ch)
-                IF sel = i AND (frame / 12) MOD 2 = 0 THEN textoPeq((OX+cx(i))*8, (OY+cy(i))*8, "S", 0)
+                PRINT AT OY+cy(i), OX+cx(i); PAPER 2; INK 0; FLASH (cfl(i) > 0 OR sel = i OR (cx(i) = kx AND cy(i) = ky)); CHR$(ch)
             END IF
         NEXT i
     END IF
@@ -587,8 +589,8 @@ DIM mk AS UBYTE = marcada(kx, ky)
                 bicho(i)
                 IF ex(i) <> eox(i) OR ey(i) <> eoy(i) THEN pintaSuelo(eox(i), eoy(i)): ean(i) = 25
                 DIM ef AS UBYTE = 0
-                IF ean(i) > 0 THEN ean(i) = ean(i) - 10: ef = (frame / 10) MOD 2
-                PRINT AT OY+ey(i), OX+ex(i); PAPER 2; INK 0; FLASH 0; CHR$(CH_B0 + (etp(i) = 1) * 9 + (etp(i) = 2) * 11 + edir(i) * (13 - etp(i) * 2) + ef)
+                IF ean(i) >= 10 THEN ean(i) = ean(i) - 10: ef = (frame / 10) MOD 2 ELSE ean(i) = 0
+                PRINT AT OY+ey(i), OX+ex(i); PAPER 2; INK 0; FLASH 0; CHR$(CH_B0 + etp(i) * 4 + edir(i) * 2 + ef)
             END IF
         NEXT i
     END IF
