@@ -53,6 +53,11 @@ POKE udg+136,0:POKE udg+137,16:POKE udg+138,32:POKE udg+139,63
 POKE udg+140,87:POKE udg+141,255:POKE udg+142,254:POKE udg+143,84
 POKE udg+144,8:POKE udg+145,16:POKE udg+146,63:POKE udg+147,87
 POKE udg+148,255:POKE udg+149,255:POKE udg+150,82:POKE udg+151,137
+' 163 comepiedras frame1 / 164 frame2, pokes Jose editor
+POKE udg+152,0:POKE udg+153,0:POKE udg+154,0:POKE udg+155,189
+POKE udg+156,239:POKE udg+157,189:POKE udg+158,189:POKE udg+159,149
+POKE udg+160,0:POKE udg+161,60:POKE udg+162,44:POKE udg+163,255
+POKE udg+164,189:POKE udg+165,169:POKE udg+166,169:POKE udg+167,169
 ' ---- encuadre: el campo 20x13 vive centrado, marco negro alrededor
 CONST OX = 6
 CONST OY = 5          ' esquina del area de juego
@@ -367,8 +372,18 @@ END SUB
 
 SUB bicho(i AS UBYTE)
     IF eon(i) = 0 THEN RETURN
-    IF INT(RND * 4) <> 0 THEN RETURN
+    IF etp(i) <> 2 AND INT(RND * 4) <> 0 THEN RETURN
     DIM dir AS UBYTE = INT(RND * 5)
+    IF etp(i) = 2 THEN
+        dir = INT(RND * 4)
+        IF RND < 0.25 THEN
+            DIM pc AS UBYTE = 1 + INT(RND * 3)
+            IF cx(pc) < ex(i) THEN dir = 2
+            IF cx(pc) > ex(i) THEN dir = 3
+            IF cx(pc) = ex(i) AND cy(pc) < ey(i) THEN dir = 0
+            IF cx(pc) = ex(i) AND cy(pc) > ey(i) THEN dir = 1
+        END IF
+    END IF
     IF etp(i) = 1 AND RND < 0.3 THEN dir = 2
     DIM nx AS BYTE = ex(i)
     DIM ny AS BYTE = ey(i)
@@ -378,11 +393,12 @@ SUB bicho(i AS UBYTE)
     IF dir = 3 THEN nx = nx + 1
     IF dir = 4 THEN RETURN
     IF nx < 0 OR nx > 19 OR ny < 0 OR ny > 12 THEN RETURN
-    IF mapa(nx, ny) <> 0 THEN RETURN
+    IF mapa(nx, ny) <> 0 AND NOT (etp(i) = 2 AND mapa(nx, ny) = 1) THEN RETURN
     DIM u AS UBYTE
     FOR u = 0 TO 3
         IF u <> i AND eon(u) = 1 AND ex(u) = nx AND ey(u) = ny THEN RETURN
     NEXT u
+    IF etp(i) = 2 AND mapa(nx, ny) = 1 THEN mapa(nx, ny) = 0: BEEP 0.05, -18
     ex(i) = nx: ey(i) = ny
 END SUB
 
@@ -511,7 +527,7 @@ DIM mk AS UBYTE = marcada(kx, ky)
                 IF ex(i) <> eox(i) OR ey(i) <> eoy(i) THEN pintaSuelo(eox(i), eoy(i)): ean(i) = 25
                 DIM ef AS UBYTE = 0
                 IF ean(i) > 0 THEN ean(i) = ean(i) - 10: ef = (frame / 10) MOD 2
-                PRINT AT OY+ey(i), OX+ex(i); PAPER 2; INK 0; FLASH 0; CHR$(CH_B0 + etp(i) * 9 + ef)
+                PRINT AT OY+ey(i), OX+ex(i); PAPER 2; INK 0; FLASH 0; CHR$(CH_B0 + (etp(i) = 1) * 9 + (etp(i) = 2) * 11 + ef)
             END IF
         NEXT i
     END IF
@@ -526,7 +542,7 @@ DIM mk AS UBYTE = marcada(kx, ky)
                     IF eon(u2) = 1 AND ex(u2) = 18 AND ey(u2) = ey2 THEN libre2 = 0
                 NEXT u2
                 IF libre2 = 1 AND mapa(18, ey2) = 0 THEN
-                eon(i) = 1: ex(i) = 18: ey(i) = ey2: etp(i) = INT(RND * 2)
+                eon(i) = 1: ex(i) = 18: ey(i) = ey2: etp(i) = INT(RND * 3)
                 nen = nen + 1: mensaje("ALGO SALE DE LA OQUEDAD"): BEEP 0.03, 0: BEEP 0.03, -5: BEEP 0.03, 0
                 END IF
                 EXIT FOR
