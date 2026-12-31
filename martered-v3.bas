@@ -112,6 +112,9 @@ DIM racion AS UBYTE = 50
 DIM nave AS UBYTE = 150
 DIM frame AS UINTEGER = 0
 DIM kx AS BYTE = 10
+DIM sel AS UBYTE = 0
+DIM cdx(5) AS BYTE
+DIM cdy(5) AS BYTE
 DIM ky AS BYTE = 6
 DIM kox AS BYTE
 DIM koy AS BYTE
@@ -392,6 +395,11 @@ DIM sy AS BYTE
         END IF
         cx(i) = ax: cy(i) = ay
     END IF
+    IF cst(i) = 6 THEN
+        ax = cx(i): ay = cy(i)
+        IF avanza(cdx(i), cdy(i)) = 1 THEN cst(i) = 0
+        cx(i) = ax: cy(i) = ay
+    END IF
     IF cst(i) = 4 THEN
         ax = cx(i): ay = cy(i)
         IF avanza(PX, PY) = 1 THEN cst(i) = 5: cmi(i) = 20
@@ -530,6 +538,16 @@ DO
     IF tecla = "p" AND kx < 19 THEN kx = kx + 1: ponCursor(): BEEP 0.02, 12
     END IF
     IF tecla = " " THEN
+DIM sc AS UBYTE = 0
+        FOR i = 1 TO 3
+            IF cx(i) = kx AND cy(i) = ky AND cvi(i) > 0 THEN sc = i
+        NEXT i
+        IF sc > 0 THEN
+            sel = sc: BEEP 0.03, 18
+            textoPeq(8, 140, "COLONO " + STR$(sel) + " O2 " + STR$(co2(sel)) + " VIDA " + STR$(cvi(sel)) + "   ", 7)
+        ELSEIF sel > 0 AND mapa(kx, ky) = 0 THEN
+            cdx(sel) = kx: cdy(sel) = ky: cst(sel) = 6: BEEP 0.03, 24
+        ELSE
 DIM v AS UBYTE = mapa(kx, ky)
 DIM mk AS UBYTE = marcada(kx, ky)
         IF mk > 0 THEN
@@ -539,6 +557,7 @@ DIM mk AS UBYTE = marcada(kx, ky)
             IF v = 1 THEN mhp(nm) = 3 ELSE mhp(nm) = 4
             nm = nm + 1
             pintaSuelo(kx, ky): ponCursor()
+        END IF
         END IF
     END IF
 
@@ -556,6 +575,7 @@ DIM mk AS UBYTE = marcada(kx, ky)
                 ch = CH_C0 + anim
                 IF cst(i) = 2 THEN ch = CH_CW
                 PRINT AT OY+cy(i), OX+cx(i); PAPER 2; INK 0; FLASH (cfl(i) > 0 OR (cx(i) = kx AND cy(i) = ky)); CHR$(ch)
+                IF sel = i AND (frame / 12) MOD 2 = 0 THEN textoPeq((OX+cx(i))*8, (OY+cy(i))*8, "S", 0)
             END IF
         NEXT i
     END IF
