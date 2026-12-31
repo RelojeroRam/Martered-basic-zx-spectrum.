@@ -245,6 +245,25 @@ SUB mensaje(t AS STRING)
     textoPeq(40, 170, rellena(t, 28), 7)
 END SUB
 
+SUB retrato(c AS UBYTE)
+    ' prueba 3x3 HUD derecha, casco CIRCLE, ojo/nariz/boca PLOT
+    DIM px AS UBYTE = 216
+    DIM py AS UBYTE = 150
+    DIM o AS UBYTE = c
+    PRINT AT 2, 27; PAPER 0; INK 7; "   "
+    PRINT AT 3, 27; PAPER 0; INK 7; "   "
+    PRINT AT 4, 27; PAPER 0; INK 7; "   "
+    CIRCLE INK 7; px, py, 11
+    PLOT INK 7; px-5, py+4: PLOT INK 7; px+5, py+4
+    IF o = 1 THEN PLOT INK 7; px-4, py+4: PLOT INK 7; px+4, py+4
+    IF o = 2 THEN PLOT INK 7; px-7, py+6: PLOT INK 7; px+7, py+6
+    PLOT INK 7; px, py+1: PLOT INK 7; px, py
+    IF o <> 2 THEN PLOT INK 7; px+1, py-1
+    PLOT INK 7; px-4, py-6: DRAW INK 7; 8, 0
+    IF o = 1 THEN PLOT INK 7; px-4, py-5: PLOT INK 7; px+4, py-5
+    IF o = 3 THEN PLOT INK 7; px-4, py-7: PLOT INK 7; px+4, py-7
+END SUB
+
 SUB hud()
     sol = frame / 1500
     IF h1 = 0 THEN
@@ -491,6 +510,7 @@ NEXT j
 PRINT AT OY+6, OX+1; PAPER 0; INK 2; CHR$(CH_OJO)
 textoPeq(90, 24, "MARTERED ZX", 7)
 textoPeq(40, 32, "QAOP CURSOR ESPACIO MARCA M SALIR", 7)
+retrato(1)
 FOR i = 1 TO 3
     cx(i) = i: cy(i) = 8: cst(i) = 0
     co2(i) = 250: csl(i) = 40: chg(i) = 40: cvi(i) = 30
